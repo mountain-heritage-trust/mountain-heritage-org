@@ -28,10 +28,13 @@ annualReports:
     file: /uploads/annual-reports/mht-annual-report-2014.pdf
 ---
 
+
+![](/uploads/5c4f24634f0bb41bd7ef8881_TAS-Kongur-summit-1981.jpg)
+
 Founded by Chris Bonnington, John Innerdale, Lord Roger Chorley, Audrey Salkeld, James Smith, and John Porter, the Mountain Heritage Trust houses one of the world's most significant collections of historical material on climbing and mountaineering. 
 
 For 25 years this incredible collection has been celebrating the work and endeavours of British men and women in the mountains, both in the UK and abroad. Our mission is to protect, preserve and share this rich part of our national heritage so it can be enjoyed by future generations.
 
-### **Our Team**
+# **Our Team**
 
 Welcome to our mountain-loving community at the heart of preserving and celebrating mountain heritage. As a dedicated team, we are committed to safeguarding the stories, traditions, and legacies woven into these rugged landscapes.
