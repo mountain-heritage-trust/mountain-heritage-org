@@ -1,0 +1,40 @@
+image: /uploads/2.jpg
+caption: null
+alt: null
+date: null
+credit: null
+notes: null
+suggestedCredit: null
+width: 940
+height: 788
+versions:
+  - label: Original
+    format: JPEG
+    width: 940
+    height: 788
+    size: 229 KB
+    url: /uploads/2.jpg
+  - label: Medium
+    format: AVIF
+    width: 640
+    height: 537
+    size: 84 KB
+    url: /variants/2-640.avif
+  - label: Medium
+    format: WebP
+    width: 640
+    height: 537
+    size: 91 KB
+    url: /variants/2-640.webp
+  - label: Large
+    format: AVIF
+    width: 940
+    height: 788
+    size: 158 KB
+    url: /variants/2-1280.avif
+  - label: Large
+    format: WebP
+    width: 940
+    height: 788
+    size: 193 KB
+    url: /variants/2-1280.webp
