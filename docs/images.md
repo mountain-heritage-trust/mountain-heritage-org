@@ -140,7 +140,7 @@ uploads in the same commit-back as the variants (see below).
 ### Captions
 
 Captions show only where they help: article covers (`<Image caption>` on
-blog, exhibition, collection, shop and contact pages) and markdown body
+blog, exhibition, collection and contact pages) and markdown body
 images on a line of their own (`src/lib/image-captions.ts`). Cards,
 thumbnails, team photos and logos stay uncaptioned. A caption shows the
 caption text, then "date · credit", then an **Image details** link. Both

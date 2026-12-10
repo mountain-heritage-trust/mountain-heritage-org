@@ -106,23 +106,6 @@ const partners = defineCollection({
   }),
 });
 
-// Shop products — /shop/<slug>. Prices are in pounds (e.g. 12.99) so the
-// CMS field is a plain number; the checkout route converts to pence. There
-// is no stock tracking: `soldOut` keeps the product visible but unbuyable,
-// `draft` hides it from the site entirely. See docs/shop.md.
-const shop = defineCollection({
-  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/shop' }),
-  schema: z.object({
-    title: z.string(),
-    price: z.number().nonnegative(),
-    summary: z.string().nullish(),
-    cover: z.string().nullish(),
-    soldOut: z.boolean().default(false),
-    draft: z.boolean().default(false),
-    order: z.number().nullish(),
-  }),
-});
-
 // One record per uploaded image (src/content/images/<id>.yml), created and
 // kept up to date by scripts/image-records.mjs. Trustees fill in the
 // descriptive fields in the CMS; `suggestedCredit`, dimensions and
@@ -160,4 +143,4 @@ const images = defineCollection({
   }),
 });
 
-export const collections = { blog, team, archive, exhibitions, about, partners, shop, images };
+export const collections = { blog, team, archive, exhibitions, about, partners, images };

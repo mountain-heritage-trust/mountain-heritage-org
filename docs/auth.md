@@ -109,40 +109,12 @@ If something goes wrong, **Zero Trust → Logs → Access** shows every
 attempt and the reason. Most issues are typos in the policy or in the
 OAuth redirect URI.
 
-## Pre-launch gating of the shop
+## Old shop gating application
 
-Until the shop launches, a second Access application keeps `/shop` private
-to the trust. It reuses the same Google login method and the same
-"emails ending in `@mountain-heritage.org`" rule as the CMS application.
-
-| Field              | Value                                                        |
-| ------------------ | ------------------------------------------------------------ |
-| Application name   | `MHT — Shop (pre-launch)`                                    |
-| Type               | Self-hosted                                                  |
-| Application domains | `www.mountain-heritage.org` (and the staging host) with paths `shop` and `shop/*` — two entries, because a path without a wildcard matches only itself and wildcards must sit between slashes. **Do not gate `api/checkout`** (see below). |
-| Identity providers | Google                                                       |
-| Policy             | Allow — emails ending in `@mountain-heritage.org`            |
-
-Notes:
-
-- **Why `/api/checkout` is left out.** The basket submits a `POST` to it.
-  Whenever Access has to (re)establish a session for that request — a
-  separate application, an expired session, first visit in a new tab — it
-  answers with a `302` to the team login page and then redirects back as a
-  `GET`, so the form body is lost and the Worker logs `No API Route handler
-  exists for the method "GET"`. The route is safe to leave open: it only
-  sells published, in-stock products at catalogue prices, and Astro's
-  same-origin check rejects cross-site posts. Gating the pages is enough to
-  keep the shop private.
-- Stripe's hosted checkout loads product images from `/uploads/…`, which is
-  not gated, so images still show during testing.
-- Stripe redirects back to `/shop/success` and `/shop/basket`; these work
-  for testers because the browser already holds the Access cookie.
-- The same three paths are also set for `www.mountain-heritage.org` on
-  this application.
-- **At launch, delete or disable this application** and set `SHOP_PUBLIC`
-  to `true` in `src/lib/shop-flags.ts` (see [shop.md](shop.md)). Both are
-  required.
+A second Access application, `MHT — Shop (pre-launch)`, gated the
+`/shop` paths of the old built-in shop. That shop has been replaced by
+Shopify (see [shop.md](shop.md)); **delete this application** in Zero
+Trust → Access → Applications if it still exists.
 
 ## How GitHub auth works
 

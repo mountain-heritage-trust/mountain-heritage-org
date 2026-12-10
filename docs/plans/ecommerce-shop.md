@@ -1,6 +1,8 @@
 # Plan: e-commerce shop and membership
 
-**Status:** Draft for discussion — not yet approved or started.
+**Status:** Superseded. A Stripe Checkout shop was built from this plan,
+but Stripe refused the account; the trust moved to Shopify in December
+2026. See [../shop.md](../shop.md).
 **Last updated:** 2026-06-18
 
 This is a planning document only. No code has been written. It records the

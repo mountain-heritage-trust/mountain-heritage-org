@@ -4,7 +4,6 @@ import cloudflare from '@astrojs/cloudflare';
 import { execSync } from 'node:child_process';
 import { autoLinkBlogPlugin } from './src/lib/auto-links.ts';
 import { youtubeEmbedPlugin } from './src/lib/youtube-embed.ts';
-import { SHOP_PUBLIC } from './src/lib/shop-flags.ts';
 import { imageCaptionsPlugin, loadImageRecordsSync } from './src/lib/image-captions.ts';
 import { captionLine } from './src/lib/caption-line.ts';
 
@@ -86,18 +85,15 @@ function urlPathToSource(pathname) {
   if (about) return `src/content/about/${about[1]}.md`;
   const image = clean.match(/^\/images\/([^/]+)$/);
   if (image) return `src/content/images/${image[1]}.yml`;
-  const shop = clean.match(/^\/shop\/([^/]+)$/);
-  if (shop && !['basket', 'success'].includes(shop[1])) return `src/content/shop/${shop[1]}.md`;
   // Standalone pages live at src/pages/<path>.astro
   return `src/pages${clean}.astro`;
 }
 
 const PRIORITIES = [
   { match: (p) => p === '/', priority: 1.0, changefreq: 'weekly' },
-  { match: (p) => /^\/(news-blog|collections|events-exhibitions|donate|contact|shop|about\/about-us)\/?$/.test(p), priority: 0.9, changefreq: 'weekly' },
+  { match: (p) => /^\/(news-blog|collections|events-exhibitions|donate|contact|about\/about-us)\/?$/.test(p), priority: 0.9, changefreq: 'weekly' },
   { match: (p) => /^\/about\//.test(p), priority: 0.8, changefreq: 'monthly' },
   { match: (p) => /^\/(blog|team|exhibitions|collections)\//.test(p), priority: 0.7, changefreq: 'yearly' },
-  { match: (p) => /^\/shop\//.test(p), priority: 0.6, changefreq: 'monthly' },
   { match: (p) => /^\/images\//.test(p), priority: 0.3, changefreq: 'yearly' },
   { match: (p) => /^\/(privacy-notice|terms-of-use|supporters|man-mountain-learning-resources)$/.test(p), priority: 0.4, changefreq: 'yearly' },
 ];
@@ -121,10 +117,7 @@ export default defineConfig({
     sitemap({
       filter: (page) =>
         !page.includes('/admin') &&
-        !/\/shop\/(basket|success)\/?$/.test(page) &&
-        !UNDESCRIBED_IMAGES.has(page.match(/\/images\/([^/]+)\/?$/)?.[1] ?? '') &&
-        // Keep the whole shop out of the sitemap until launch.
-        (SHOP_PUBLIC || !/\/shop(\/|$)/.test(page)),
+        !UNDESCRIBED_IMAGES.has(page.match(/\/images\/([^/]+)\/?$/)?.[1] ?? ''),
       serialize(item) {
         const path = new URL(item.url).pathname;
         const { priority, changefreq } = classify(path);

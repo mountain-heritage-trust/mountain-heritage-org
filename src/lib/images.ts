@@ -2,7 +2,6 @@
 // See docs/images.md.
 
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { SHOP_PUBLIC } from './shop-flags';
 
 export type ImageRecord = CollectionEntry<'images'>;
 
@@ -77,13 +76,6 @@ export function getImageUsage(): Promise<Map<string, ImageUse[]>> {
       const use = { title: e.data.name, href: `/partners/${e.id}` };
       add(e.data.logo, use);
       addBody(e.body, use);
-    }
-    if (SHOP_PUBLIC) {
-      for (const e of await getCollection('shop', (e) => !e.data.draft)) {
-        const use = { title: e.data.title, href: `/shop/${e.id}` };
-        add(e.data.cover, use);
-        addBody(e.body, use);
-      }
     }
     return map;
   })();

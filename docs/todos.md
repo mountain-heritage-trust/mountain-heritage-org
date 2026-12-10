@@ -19,32 +19,25 @@ production Worker, with `/admin` behind Cloudflare Access.
 
 ---
 
-## Shop — before it can take real orders
+## Shop — Shopify
 
-The shop pages and checkout route are built (see `docs/shop.md`) but no
-Stripe key is configured yet, so "Proceed to checkout" currently lands on
-an error message.
+The old built-in Stripe shop has been removed (Stripe refused the
+account). The trust is moving to Shopify; see `docs/shop.md`.
 
-- [ ] Finish setting up the trust's Stripe account (verification, branding,
-  receipts on, "successful payment" email notifications on).
-- [ ] Decide whether to apply for Stripe nonprofit pricing. Only worth it
-  if donations move onto Stripe — Stripe requires 80%+ of volume to be
-  donations, so a shop-only account won't qualify. See the checklist in
-  `docs/shop.md`.
-- [ ] Create a **restricted** API key (Checkout Sessions: Write) in
-  **test** mode and add it as the `STRIPE_SECRET_KEY` secret on the
-  staging Worker. Place a test order on staging with card
-  `4242 4242 4242 4242`.
-- [ ] Create the equivalent **live** restricted key and add it to the
-  production Worker (`mountain-heritage-org-prod`).
-- [ ] Delete the placeholder product `src/content/shop/example-book.md`
-  (or replace it with the first real product) and add real products via
-  the CMS.
-- [ ] Decide whether the office needs an email per order beyond Stripe's
-  Dashboard notification (would need a webhook route — see `docs/shop.md`).
-- [ ] **At launch:** set `SHOP_PUBLIC = true` in `src/lib/shop-flags.ts`
-  *and* delete the "MHT — Shop (pre-launch)" Access application (see
-  `docs/auth.md`). Then promote a release.
+- [ ] Finish the Shopify setup checklist in `docs/shop.md`: role-address
+  ownership, Shopify Payments (describe as sales, not fundraising),
+  branding, delivery, policies.
+- [ ] Connect `shop.mountain-heritage.org` (Cloudflare CNAME to
+  `shops.myshopify.com`, DNS only).
+- [ ] Set up the research enquiry as a non-physical product with an
+  enquiry details text box.
+- [ ] Once the store is live: header link, `/shop` redirect and privacy
+  notice line (see "Linking the main site" in `docs/shop.md`).
+- [ ] Delete the "MHT — Shop (pre-launch)" Cloudflare Access application.
+- [ ] Remove the `STRIPE_SECRET_KEY` secret from both Workers if it was
+  ever added.
+- [ ] Before the three-month trial ends: decide whether to stay on the
+  £25/month plan.
 
 ## One-off verification
 

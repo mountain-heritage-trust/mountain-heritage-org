@@ -19,7 +19,7 @@ Limitations worth knowing:
 - Ad blockers hide some visitors, so totals are an undercount. Relative
   comparisons between pages still hold.
 - Custom events (e.g. "clicked Donate") aren't supported. Shop and
-  donation figures come from Stripe and the donation provider instead.
+  donation figures come from Shopify and the donation provider instead.
 
 ## How it's wired
 
