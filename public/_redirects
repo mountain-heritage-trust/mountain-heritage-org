@@ -17,3 +17,8 @@
 # only see originals in the media library). Keep old variant URLs working
 # for cached pages and anyone who linked to one. See docs/images.md.
 /uploads/optimised/*  /variants/:splat  301
+
+# The shop is hosted on Shopify. /shop was the old built-in shop's URL.
+# See docs/shop.md.
+/shop    https://shop.mountain-heritage.org  301
+/shop/*  https://shop.mountain-heritage.org  301

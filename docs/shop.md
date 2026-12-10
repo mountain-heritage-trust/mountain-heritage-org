@@ -66,14 +66,16 @@ details of the enquiry, so they arrive with the order.
 
 ## Linking the main site
 
-Do this once the store is live on `shop.mountain-heritage.org`, not
-before, or the links will go nowhere:
+Done once the store went live (December 2026):
 
-- Add `{ href: 'https://shop.mountain-heritage.org', label: 'Shop' }` to
-  `navItems` in `src/components/Header.astro`.
-- Add `/shop  https://shop.mountain-heritage.org  301` (and `/shop/*`)
-  to `public/_redirects`, so the old placeholder URL lands on the store.
-- Add a sentence about Shopify to `src/pages/privacy-notice.astro`:
-  purchases are handled by Shopify under its privacy policy.
-- Delete the Cloudflare Access application "MHT — Shop (pre-launch)",
-  which gated the old `/shop` pages.
+- "Shop" in `navItems` in `src/components/Header.astro` links to
+  `https://shop.mountain-heritage.org`.
+- `public/_redirects` sends `/shop` and `/shop/*` to the store.
+- `src/pages/privacy-notice.astro` says purchases are handled by Shopify.
+
+## Favicon
+
+Shopify doesn't take the site's favicon automatically. In Shopify:
+*Online Store → Themes → Customize → Theme settings (gear icon) → Logo →
+Favicon image*, and upload `public/brand/favicon.png` (square; Shopify
+scales it to 32×32).

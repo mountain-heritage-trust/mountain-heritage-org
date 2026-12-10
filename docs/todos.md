@@ -27,12 +27,8 @@ account). The trust is moving to Shopify; see `docs/shop.md`.
 - [ ] Finish the Shopify setup checklist in `docs/shop.md`: role-address
   ownership, Shopify Payments (describe as sales, not fundraising),
   branding, delivery, policies.
-- [ ] Connect `shop.mountain-heritage.org` (Cloudflare CNAME to
-  `shops.myshopify.com`, DNS only).
 - [ ] Set up the research enquiry as a non-physical product with an
   enquiry details text box.
-- [ ] Once the store is live: header link, `/shop` redirect and privacy
-  notice line (see "Linking the main site" in `docs/shop.md`).
 - [ ] Delete the "MHT — Shop (pre-launch)" Cloudflare Access application.
 - [ ] Remove the `STRIPE_SECRET_KEY` secret from both Workers if it was
   ever added.
