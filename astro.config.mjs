@@ -1,6 +1,7 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import cloudflare from '@astrojs/cloudflare';
+import { unified } from '@astrojs/markdown-remark';
 import { execSync } from 'node:child_process';
 import { autoLinkBlogPlugin } from './src/lib/auto-links.ts';
 import { youtubeEmbedPlugin } from './src/lib/youtube-embed.ts';
@@ -131,7 +132,11 @@ export default defineConfig({
     }),
   ],
   markdown: {
-    rehypePlugins: [youtubeEmbedPlugin(), autoLinkBlogPlugin(), imageCaptionsPlugin()],
+    // The remark/rehype pipeline (Astro 7's default processor is Sätteri,
+    // which these rehype plugins don't run on).
+    processor: unified({
+      rehypePlugins: [youtubeEmbedPlugin(), autoLinkBlogPlugin(), imageCaptionsPlugin()],
+    }),
   },
   vite: {
     define: {
