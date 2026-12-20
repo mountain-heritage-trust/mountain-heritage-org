@@ -49,16 +49,10 @@ appropriate message above the form.
 
 ## Local development
 
-In `npm run dev` the page UI works but the API route does not actually send
-mail (no env vars, no real Worker runtime). To exercise the route end-to-end
-locally:
-
-```sh
-npm run build
-npx wrangler dev --local
-```
-
-Pass env vars via a gitignored `.dev.vars` file at the repo root:
+`npm run dev` (`cf dev`) runs the site in the Workers runtime, so the API
+route works locally. Without env vars it redirects to
+`/contact?error=server` instead of sending mail. To send real mail, pass env
+vars via a gitignored `.dev.vars` file at the repo root:
 
 ```
 RESEND_API_KEY=re_...

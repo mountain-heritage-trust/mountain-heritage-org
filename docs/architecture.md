@@ -59,7 +59,7 @@ A trustee never sees git, the build, or any code. They open `/admin`, log in wit
 ├── public/
 │   ├── admin/             — Sveltia CMS bundle and config.yml
 │   └── _redirects         — Cloudflare redirects (preserves old URLs)
-├── wrangler.jsonc         — Cloudflare Worker config (used at deploy time)
+├── cloudflare.config.ts   — Cloudflare Worker config, read by the cf CLI and the adapter
 └── astro.config.mjs
 ```
 

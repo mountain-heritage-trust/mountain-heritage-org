@@ -2,11 +2,11 @@
 
 ## Prerequisites
 
-- Node.js **22.12 or later** (Astro 6 requires it; 24.x works too; check `package.json` `engines`).
+- Node.js **22.23.4 or later** (Astro 7 requires it). `.node-version` pins the version CI and Cloudflare's builds use.
 - npm 10+ (ships with recent Node).
 - Git.
 
-No other system tools are required for local development. Production deploy uses Cloudflare Pages (see [deployment.md](deployment.md) once written).
+No other system tools are required for local development. The site deploys to Cloudflare Workers with the `cf` CLI (installed with the project's dependencies); see [deployment.md](deployment.md).
 
 ## First time setup
 
@@ -16,13 +16,16 @@ cd mountain-heritage-org
 npm install
 ```
 
+To run `cf` commands against the Cloudflare account (not needed for `dev` or
+`build`), sign in once with `npx cf auth login`.
+
 ## Day-to-day commands
 
 | Command          | What it does                                                |
 | ---------------- | ----------------------------------------------------------- |
-| `npm run dev`    | Start the Astro dev server with hot reload at `localhost:4321`. |
-| `npm run build`  | Build the production static site into `dist/`.              |
-| `npm run preview`| Serve `dist/` locally to sanity-check the production build. |
+| `npm run dev`    | Start the dev server (`cf dev`, which runs Astro's) with hot reload at `localhost:4321`. |
+| `npm run build`  | Build the site and Worker (`cf build`) into `.cloudflare/output/`. |
+| `npm run preview`| Serve the last build locally to sanity-check it.            |
 | `npm run check`  | Type-check the project (Astro components and TS).           |
 
 ## Repository layout
@@ -36,7 +39,7 @@ See [architecture.md](architecture.md) for the full picture. In short:
 - `public/` — static files served as-is. `public/admin/` will host the Sveltia CMS bundle. `public/_redirects` controls Cloudflare Pages redirects.
 - `functions/` — Cloudflare Pages Functions (e.g., contact form handler).
 - `_audit/` — gitignored mirror of the existing site, for content migration reference.
-- `dist/` — build output. Do not commit.
+- `.cloudflare/` — build output and local dev state. Do not commit.
 
 ## Adding a new page
 

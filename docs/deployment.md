@@ -79,8 +79,9 @@ to Google Workspace, and restrict to the `mountain-heritage.org` domain.
 
 ## Environments
 
-There are two Workers, both built from this repo (see `wrangler.jsonc` and
-[plans/prod-releases.md](plans/prod-releases.md)):
+There are two Workers, both built from this repo with the
+[`cf` CLI](https://developers.cloudflare.com/cf/) (see `cloudflare.config.ts`
+and [plans/prod-releases.md](plans/prod-releases.md)):
 
 | Environment | Worker | Deploys when |
 | --- | --- | --- |
@@ -93,7 +94,8 @@ There are two Workers, both built from this repo (see `wrangler.jsonc` and
   Production is *not* touched until you promote it.
 - **Promote to production** → run `/deploy --patch|--minor|--major`, which tags
   a release and pushes the tag. `.github/workflows/deploy-production.yml` then
-  builds and runs `wrangler deploy --name mountain-heritage-org-prod`.
+  runs `cf build --mode prod` and `cf deploy --prebuilt`, which deploys to
+  `mountain-heritage-org-prod`.
 - **Edits in Sveltia CMS** → the trustee saves → a commit marked `[cms]` lands on
   `main` → staging rebuilds **and** the production workflow auto-bumps the patch
   version and deploys. Trustee edits go live with no extra steps.
@@ -110,7 +112,9 @@ started always finishes.
 Because the CMS release deploys the latest `main`, any developer commits
 pushed but not yet promoted go out with it, as they always have.
 
-Staging build time is typically under 60 seconds.
+Staging build time is typically under 60 seconds. The staging Git build is
+set up in **Workers & Pages → mountain-heritage-org → Settings → Build**:
+build command `npm run build`, deploy command `npx cf deploy --prebuilt`.
 
 **Images are optimised in CI.** Pushes that add images to `public/uploads` are
 re-processed automatically (`npm run images`): a `[cms]` upload is optimised by
@@ -140,17 +144,15 @@ Cloudflare Access (see [auth.md](auth.md)). Bootstrap an initial `v0.1.0` tag.
 - **Staging:** roll back in the Cloudflare dashboard under the staging Worker's
   Deployments, or push a fix to `main`.
 
-## Local preview of a Pages build
+## Local preview
 
-To exercise both the static site and the Pages Functions (e.g. the contact
-form) locally:
+`npm run dev` (`cf dev`) runs the whole site, including the contact form's
+API route, in the Workers runtime at `http://localhost:4321`. To check a
+production build instead, run `npm run build && npm run preview`.
 
-```sh
-npm run build
-npx wrangler pages dev dist --compatibility-date=2024-01-01
-```
-
-Visit `http://localhost:8788`. POSTs to `/api/contact` will hit the function.
+To check what a deploy would upload without deploying, run
+`npx cf deploy --dry-run` (add `--mode prod` for production). It needs no
+sign-in.
 
 To pass env vars locally, create `.dev.vars` (gitignored) at the repo root:
 
@@ -159,6 +161,14 @@ RESEND_API_KEY=re_...
 CONTACT_EMAIL=enquiries@mountain-heritage.org
 FROM_EMAIL=noreply@mountain-heritage.org
 ```
+
+## Secrets and logs
+
+Set a secret on a Worker with
+`npx cf workers secrets update RESEND_API_KEY --worker mountain-heritage-org-prod`
+(it asks for the value). Stream live logs with
+`npx cf observability tail --worker mountain-heritage-org-prod`. Both need
+`npx cf auth login` first.
 
 ## Monitoring
 

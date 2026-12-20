@@ -100,7 +100,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version-file: .node-version
           cache: npm
 
       - run: npm ci
@@ -161,23 +161,23 @@ jobs:
           git tag -a "$new" -m "content release $new"
           git push origin "$new"
 
-      - run: npm run build
+      # `--mode prod` builds the production Worker (mountain-heritage-org-prod)
+      # from cloudflare.config.ts. See docs/plans/prod-releases.md.
+      - run: npx cf build --mode prod
         if: steps.unreleased.outputs.skip != 'true'
         env:
+          CF_SEND_TELEMETRY: 'false'
           # Cloudflare Web Analytics site token. Public (it ends up in the
           # page HTML), so it lives here rather than in a secret. Set only
           # for production so staging traffic isn't counted. See
           # docs/analytics.md.
           PUBLIC_CF_WEB_ANALYTICS_TOKEN: b7ee2bc4e3bc46da99b3a9f650a8e1e6
 
+      # Deploy exactly the build above. --prebuilt reuses its recorded mode.
       - name: Deploy to production Worker
         if: steps.unreleased.outputs.skip != 'true'
-        uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          # Deploy the same build to a separate worker via an explicit name
-          # override. The @astrojs/cloudflare adapter regenerates the wrangler
-          # config and drops [env.*] blocks, so `--env production` would just
-          # redeploy the staging worker. See docs/plans/prod-releases.md.
-          command: deploy --name mountain-heritage-org-prod
+        run: npx cf deploy --prebuilt
+        env:
+          CF_SEND_TELEMETRY: 'false'
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

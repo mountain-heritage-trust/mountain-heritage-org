@@ -24,11 +24,12 @@ So production is driven by **GitHub Actions** instead, triggered by git tags.
 | Staging | `mountain-heritage-org` (existing) | Cloudflare Git build on every push to `main` (unchanged). URL: `mountain-heritage-org.remus-ddf.workers.dev`. |
 | Production | `mountain-heritage-org-prod` (new) | GitHub Actions only. Gets `www.mountain-heritage.org` when DNS migrates. |
 
-Both come from the same build. Production is deployed by GitHub Actions with
-`wrangler deploy --name mountain-heritage-org-prod`. We override the name on the
-CLI rather than using a wrangler `[env.*]` block because the `@astrojs/cloudflare`
-adapter regenerates the wrangler config at build time and drops named
-environments — so `--env production` would just redeploy the staging worker.
+Both come from the same code. `cloudflare.config.ts` names the Worker
+`mountain-heritage-org-prod` in the `prod` mode and `mountain-heritage-org`
+otherwise, so GitHub Actions builds with `cf build --mode prod` and deploys
+that build with `cf deploy --prebuilt`. Nothing else differs between the two.
+(Before the move to the `cf` CLI this was `wrangler deploy --name …`, because
+the old adapter dropped Wrangler `[env.*]` blocks.)
 
 ### What triggers a production deploy
 
@@ -77,7 +78,7 @@ These must be in place before the production workflow will succeed:
    *Workers Scripts: Edit*) and `CLOUDFLARE_ACCOUNT_ID`.
 2. **First production deploy** creates the `mountain-heritage-org-prod` Worker
    (the token must allow it), or create it once via
-   `wrangler deploy --name mountain-heritage-org-prod`.
+   `npx cf deploy --mode prod`.
 3. **Custom domain:** attach `www.mountain-heritage.org` to the production Worker
    when DNS migrates to Cloudflare (see [deployment.md](../deployment.md)).
 4. **Cloudflare Access:** protect the production `/admin` the same way as staging
