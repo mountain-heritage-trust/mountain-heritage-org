@@ -1,6 +1,6 @@
 ---
 name: Ian J Smith
-role: Trustee
+role: Volunteer
 category: volunteer
 former: false
 order: null
