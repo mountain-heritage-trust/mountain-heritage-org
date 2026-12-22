@@ -3,7 +3,7 @@ name: Terri Tasker
 role: Patron
 category: patron
 former: false
-order: null
+order: 5
 photo: /uploads/62d01245b80fc13d77fbbb06_Terry-Tasker.jpg
 ---
 
