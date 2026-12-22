@@ -1,0 +1,40 @@
+image: /uploads/julian.png
+caption: null
+alt: null
+date: null
+credit: null
+notes: null
+suggestedCredit: null
+width: 1080
+height: 1080
+versions:
+  - label: Original
+    format: PNG
+    width: 1080
+    height: 1080
+    size: 699 KB
+    url: /uploads/julian.png
+  - label: Medium
+    format: AVIF
+    width: 640
+    height: 640
+    size: 84 KB
+    url: /variants/julian-640.avif
+  - label: Medium
+    format: WebP
+    width: 640
+    height: 640
+    size: 97 KB
+    url: /variants/julian-640.webp
+  - label: Large
+    format: AVIF
+    width: 1080
+    height: 1080
+    size: 203 KB
+    url: /variants/julian-1280.avif
+  - label: Large
+    format: WebP
+    width: 1080
+    height: 1080
+    size: 251 KB
+    url: /variants/julian-1280.webp
