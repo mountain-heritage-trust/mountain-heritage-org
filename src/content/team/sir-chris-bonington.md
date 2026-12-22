@@ -3,7 +3,7 @@ name: Sir Chris Bonington
 role: Patron, Founder
 category: patron
 former: false
-order: null
+order: 1
 photo: /uploads/5c3f18c94ad136510f064115_726-Chris-on-Prana-Black-Crag-Borrowdale2-328x450.jpg
 ---
 
