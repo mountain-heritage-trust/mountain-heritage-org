@@ -3,7 +3,7 @@ name: John Innerdale
 role: Patron, Founder
 category: patron
 former: false
-order: null
+order: 2
 photo: /uploads/john_innerdale-1.webp
 ---
 
