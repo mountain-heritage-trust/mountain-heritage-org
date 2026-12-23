@@ -1,0 +1,40 @@
+image: /uploads/sue.png
+caption: null
+alt: null
+date: null
+credit: null
+notes: null
+suggestedCredit: null
+width: 1080
+height: 1080
+versions:
+  - label: Original
+    format: PNG
+    width: 1080
+    height: 1080
+    size: 458 KB
+    url: /uploads/sue.png
+  - label: Medium
+    format: AVIF
+    width: 640
+    height: 640
+    size: 28 KB
+    url: /variants/sue-640.avif
+  - label: Medium
+    format: WebP
+    width: 640
+    height: 640
+    size: 36 KB
+    url: /variants/sue-640.webp
+  - label: Large
+    format: AVIF
+    width: 1080
+    height: 1080
+    size: 54 KB
+    url: /variants/sue-1280.avif
+  - label: Large
+    format: WebP
+    width: 1080
+    height: 1080
+    size: 76 KB
+    url: /variants/sue-1280.webp
