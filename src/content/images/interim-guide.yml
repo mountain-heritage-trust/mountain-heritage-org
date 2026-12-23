@@ -1,0 +1,40 @@
+image: /uploads/interim-guide.jpg
+caption: null
+alt: null
+date: null
+credit: null
+notes: null
+suggestedCredit: null
+width: 1080
+height: 1350
+versions:
+  - label: Original
+    format: JPEG
+    width: 1080
+    height: 1350
+    size: 339 KB
+    url: /uploads/interim-guide.jpg
+  - label: Medium
+    format: AVIF
+    width: 640
+    height: 800
+    size: 86 KB
+    url: /variants/interim-guide-640.avif
+  - label: Medium
+    format: WebP
+    width: 640
+    height: 800
+    size: 97 KB
+    url: /variants/interim-guide-640.webp
+  - label: Large
+    format: AVIF
+    width: 1080
+    height: 1350
+    size: 205 KB
+    url: /variants/interim-guide-1280.avif
+  - label: Large
+    format: WebP
+    width: 1080
+    height: 1350
+    size: 250 KB
+    url: /variants/interim-guide-1280.webp

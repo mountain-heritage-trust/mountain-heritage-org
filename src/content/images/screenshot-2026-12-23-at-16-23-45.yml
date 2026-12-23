@@ -1,0 +1,40 @@
+image: /uploads/screenshot-2026-12-23-at-16.23.45.png
+caption: null
+alt: null
+date: null
+credit: null
+notes: null
+suggestedCredit: null
+width: 2048
+height: 1126
+versions:
+  - label: Original
+    format: PNG
+    width: 2048
+    height: 1126
+    size: 581 KB
+    url: /uploads/screenshot-2026-12-23-at-16.23.45.png
+  - label: Medium
+    format: AVIF
+    width: 640
+    height: 352
+    size: 6 KB
+    url: /variants/screenshot-2026-12-23-at-16.23.45-640.avif
+  - label: Medium
+    format: WebP
+    width: 640
+    height: 352
+    size: 9 KB
+    url: /variants/screenshot-2026-12-23-at-16.23.45-640.webp
+  - label: Large
+    format: AVIF
+    width: 1280
+    height: 704
+    size: 14 KB
+    url: /variants/screenshot-2026-12-23-at-16.23.45-1280.avif
+  - label: Large
+    format: WebP
+    width: 1280
+    height: 704
+    size: 23 KB
+    url: /variants/screenshot-2026-12-23-at-16.23.45-1280.webp

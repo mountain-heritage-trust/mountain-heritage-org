@@ -1,0 +1,40 @@
+image: /uploads/bob-bennett.jpg
+caption: null
+alt: null
+date: null
+credit: null
+notes: null
+suggestedCredit: null
+width: 1600
+height: 1000
+versions:
+  - label: Original
+    format: JPEG
+    width: 1600
+    height: 1000
+    size: 365 KB
+    url: /uploads/bob-bennett.jpg
+  - label: Medium
+    format: AVIF
+    width: 640
+    height: 400
+    size: 49 KB
+    url: /variants/bob-bennett-640.avif
+  - label: Medium
+    format: WebP
+    width: 640
+    height: 400
+    size: 60 KB
+    url: /variants/bob-bennett-640.webp
+  - label: Large
+    format: AVIF
+    width: 1280
+    height: 800
+    size: 151 KB
+    url: /variants/bob-bennett-1280.avif
+  - label: Large
+    format: WebP
+    width: 1280
+    height: 800
+    size: 204 KB
+    url: /variants/bob-bennett-1280.webp

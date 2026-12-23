@@ -1,0 +1,40 @@
+image: /uploads/3.jpg
+caption: null
+alt: null
+date: null
+credit: null
+notes: null
+suggestedCredit: null
+width: 1080
+height: 1350
+versions:
+  - label: Original
+    format: JPEG
+    width: 1080
+    height: 1350
+    size: 379 KB
+    url: /uploads/3.jpg
+  - label: Medium
+    format: AVIF
+    width: 640
+    height: 800
+    size: 96 KB
+    url: /variants/3-640.avif
+  - label: Medium
+    format: WebP
+    width: 640
+    height: 800
+    size: 116 KB
+    url: /variants/3-640.webp
+  - label: Large
+    format: AVIF
+    width: 1080
+    height: 1350
+    size: 242 KB
+    url: /variants/3-1280.avif
+  - label: Large
+    format: WebP
+    width: 1080
+    height: 1350
+    size: 317 KB
+    url: /variants/3-1280.webp
