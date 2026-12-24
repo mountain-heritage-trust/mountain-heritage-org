@@ -1,0 +1,40 @@
+image: /uploads/1-dscf6166rev2.jpg
+caption: null
+alt: null
+date: null
+credit: null
+notes: null
+suggestedCredit: null
+width: 452
+height: 539
+versions:
+  - label: Original
+    format: JPEG
+    width: 452
+    height: 539
+    size: 65 KB
+    url: /uploads/1-dscf6166rev2.jpg
+  - label: Medium
+    format: AVIF
+    width: 452
+    height: 539
+    size: 18 KB
+    url: /variants/1-dscf6166rev2-640.avif
+  - label: Medium
+    format: WebP
+    width: 452
+    height: 539
+    size: 23 KB
+    url: /variants/1-dscf6166rev2-640.webp
+  - label: Large
+    format: AVIF
+    width: 452
+    height: 539
+    size: 18 KB
+    url: /variants/1-dscf6166rev2-1280.avif
+  - label: Large
+    format: WebP
+    width: 452
+    height: 539
+    size: 23 KB
+    url: /variants/1-dscf6166rev2-1280.webp
