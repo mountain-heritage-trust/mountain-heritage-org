@@ -6,7 +6,7 @@ cover: /uploads/bob-bennett.jpg
 coverContain: false
 author: Bob Bennett
 tags: []
-draft: true
+draft: false
 hideFromHome: false
 ---
 
