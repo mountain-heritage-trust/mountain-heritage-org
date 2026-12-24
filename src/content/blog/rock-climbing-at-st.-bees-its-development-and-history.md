@@ -6,11 +6,11 @@ cover: /uploads/bob-bennett.jpg
 coverContain: false
 author: Bob Bennett
 tags: []
-draft: false
+draft: true
 hideFromHome: false
 ---
 
-_One of our new volunteers, Bob Bennett, original co-author of Winter Climbs in the Lake District, was an early pioneer of climbing at St Bees. St Bees is near Whitehaven, where our Pillar 200 exhibition lies. With, as Bob describes, the waning popularity of St Bees, it has become a more esoteric area. However, a rich history and plenty of stories under the surface make it an ideal location for the adventurous among us._
+_St Bees is near Whitehaven, where our Pillar 200 exhibition lies. With, as Bob describes, the waning popularity of St Bees, it has become a more esoteric area. However, a rich history and plenty of stories under the surface make it an ideal location for the adventurous among us._
 
 It was in 1966 that a crowd of us were summarily turned away from Shepherds Crag by Des Oliver, himself a climber and National Park Warden. It was the beginning of the foot-and-mouth outbreak when the whole of the Lake District was shut down. I had recently moved to Seascale on the west Cumbrian coast and had fallen in with a group of climbers from Egremont led by Joe Wilson which included Ged Cowan, Brian Smith, Trevor Martin and one or two less desirable individuals. 
 
